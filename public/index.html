@@ -14,7 +14,7 @@
   <link rel="icon" href="/assets/logo-dark.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/styles.css">
   <script src="/clean-urls.js" defer></script>
   <script src="/site-config.js" defer></script>
@@ -75,10 +75,17 @@
 
     <!-- STORY -->
     <section class="section container story" id="about" aria-labelledby="story-title">
-      <p class="eyebrow">A bigger campus circle</p>
-      <h2 id="story-title" class="visually-hidden">Student life is better when you share it.</h2>
-      <p class="story-statement" data-words aria-hidden="true">Your university is where your journey starts. It doesn’t have to be where your community ends. UniBuddy brings finding people, sharing what you know, discovering places and staying focused together in one place.</p>
-      <p class="story-statement-plain visually-hidden">Your university is where your journey starts. It doesn’t have to be where your community ends. UniBuddy brings finding people, sharing what you know, discovering places and staying focused together in one place.</p>
+      <div class="story-head">
+        <p class="eyebrow">A bigger campus circle</p>
+        <h2 id="story-title">Student life is better when you <span class="gradient-text">share it.</span></h2>
+        <p class="story-lead">Your university is where your journey starts. It doesn’t have to be where your community ends. UniBuddy brings it all together in one place.</p>
+      </div>
+      <ul class="pillars">
+        <li class="pillar t-orange"><div class="pillar-card" data-spot><span class="pillar-ico" aria-hidden="true">🤝</span><h3>Find people</h3><p>Meet students beyond your own lecture hall.</p></div></li>
+        <li class="pillar t-violet"><div class="pillar-card" data-spot><span class="pillar-ico" aria-hidden="true">📚</span><h3>Share what you know</h3><p>Pass on the notes and past papers that helped you.</p></div></li>
+        <li class="pillar t-mint"><div class="pillar-card" data-spot><span class="pillar-ico" aria-hidden="true">📍</span><h3>Discover places</h3><p>Find the spots students actually recommend.</p></div></li>
+        <li class="pillar t-pink"><div class="pillar-card" data-spot><span class="pillar-ico" aria-hidden="true">⏱️</span><h3>Stay focused</h3><p>Make room for one good study session at a time.</p></div></li>
+      </ul>
     </section>
 
     <!-- FEATURES / BENTO -->

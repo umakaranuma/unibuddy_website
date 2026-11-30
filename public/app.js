@@ -77,7 +77,7 @@ let pausedByVisitor = false;
 const motionEnabled = () => !motionQuery.matches && !pausedByVisitor;
 
 /* ---------- Scroll reveal ---------- */
-const revealItems = $$('.section-heading, .card, .stack-card, .community-copy, .network-art, .preview-button, .faq-section > div, .launch-section, .footer-invitation, .footer-grid, .marquee');
+const revealItems = $$('.story-head, .pillar, .section-heading, .card, .stack-card, .community-copy, .network-art, .preview-button, .faq-section > div, .launch-section, .footer-invitation, .footer-grid, .marquee');
 if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
