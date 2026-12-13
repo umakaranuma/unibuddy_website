@@ -8,3 +8,7 @@
 
 /assets/*
   Cache-Control: public, max-age=86400
+
+# Keep the workers.dev copy out of search results.
+https://unibuddy-website.fynux.workers.dev/*
+  X-Robots-Tag: noindex
