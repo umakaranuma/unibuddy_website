@@ -1,0 +1,6 @@
+// Cloudflare deployment of the static website: npx wrangler deploy
+{
+  "name": "unibuddy-website",
+  "compatibility_date": "2026-12-13",
+  "assets": { "directory": "./public" }
+}
