@@ -90,10 +90,8 @@ nav a.active{color:#1a0d06;background:var(--orange-2)}
 .hero-card-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
 .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#2b3040}.dots i:first-child{background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
 .live{display:flex;align-items:center;gap:8px;color:var(--mint)}
-.hero-photo{aspect-ratio:16/11;overflow:hidden;background:#201711;position:relative}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.04);transition:transform 1.2s var(--ease)}
-.hero-card:hover .hero-photo img{transform:scale(1.1)}
-.hero-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,8,13,.55),transparent 40%)}
+.hero-photo{background:#201711}
+.hero-photo img{width:100%;height:auto}
 .float-chip{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line-2);background:rgba(17,20,28,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:var(--r-sm);box-shadow:0 20px 50px -12px rgba(0,0,0,.7);font-size:13px;line-height:1.35;will-change:transform;transform:translate3d(0,var(--py,0px),0)}
 .float-chip strong{display:block;font-weight:600}
 .float-chip small{display:block;color:var(--muted);font-size:12px}
@@ -208,10 +206,9 @@ nav a.active{color:#1a0d06;background:var(--orange-2)}
 
 /* Community */
 .community{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
-.network-art{position:relative;aspect-ratio:4/3.4;overflow:hidden;border:1px solid var(--line-2);border-radius:var(--r-lg);background:var(--surface);transform-style:preserve-3d;transition:transform .25s ease-out}
-.network-art img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
-.network-art:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,8,13,.85),transparent 35%)}
-.image-label{position:absolute;left:24px;bottom:22px;z-index:1;font-size:12px;color:var(--orange-2);text-transform:uppercase}
+.network-art{overflow:hidden;border:1px solid var(--line-2);border-radius:var(--r-lg);background:var(--surface);transform-style:preserve-3d;transition:transform .25s ease-out}
+.network-art img{width:100%;height:auto}
+.image-label{display:block;padding:14px 20px;font-size:12px;color:var(--orange-2);text-transform:uppercase}
 .lead{color:var(--text-2);font-size:17px;line-height:1.75;margin-bottom:8px}
 .benefit-list{list-style:none;padding:0;margin:20px 0 0}
 .benefit-list li{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -641,3 +638,109 @@ dialog::backdrop{background:rgba(0,0,0,.8);backdrop-filter:blur(10px)}
 @media(max-width:1000px){.pillars{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.pillars{grid-template-columns:1fr}.pillar-card{padding:24px 20px}}
 .legal-content p+p{margin-top:14px}.legal-content a{color:var(--orange-2);text-decoration:underline}
+
+/* Hero: keep the floating cards off the artwork so it shows in full */
+.hero-stage{padding:44px 0 84px}
+.float-chip{transform:none}
+.chip-a{top:0;left:-4%}
+.chip-b{bottom:8px;right:-2%}
+.chip-c{bottom:0;left:0}
+@media(max-width:600px){
+  .hero-stage{padding:52px 0 150px}
+  .chip-a{top:0;left:0}
+  .chip-b{bottom:78px;right:0}
+  .chip-c{bottom:4px;left:0}
+}
+/* the coffee sticker sat on top of the artwork */
+.st3{display:none}
+
+/* ==========================================================================
+   Refinement layer: same layout and widgets, richer and calmer finish.
+   Delete from here to the end of the file to return to the earlier look.
+   ========================================================================== */
+:root{
+  --bg:#080a12;--bg-2:#0b0e18;--surface:#10131f;--surface-2:#171b2a;
+  --text:#f7f5f1;--text-2:#bfc2d0;--muted:#8a8fa3;
+  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
+  --orange:#ff7a1f;--orange-2:#ffb257;
+  --grad:linear-gradient(135deg,#ffc061,#ff8a2a 55%,#f4661a);
+  --card:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012) 60%),var(--surface);
+  --lift:inset 0 1px 0 rgba(255,255,255,.07),0 24px 48px -28px rgba(0,0,0,.85);
+  --r-lg:24px;--r-md:18px;--r-sm:14px;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.i{width:1.25em;height:1.25em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Type */
+h1,h2{letter-spacing:-.04em}
+.gradient-text{background-image:linear-gradient(100deg,#ffc468,#ff8a2a 55%,#ff6a2b);animation:none}
+.eyebrow{letter-spacing:.16em}
+
+/* Quieter atmosphere so content leads */
+.aurora i{opacity:.16}.aurora i:nth-child(2){opacity:.12}.aurora i:nth-child(3){opacity:.05}
+.aurora:after{opacity:.28}
+.net{opacity:.45}
+.cursor-glow{opacity:0}.cursor-glow.on{opacity:.55}
+
+/* Buttons and header */
+.button{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 28px -12px rgba(255,122,31,.75)}
+.button:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 36px -12px rgba(255,122,31,.85)}
+.button-ghost,.button-ghost:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.button[aria-disabled=true]:hover{transform:none}
+.button-light,.button-light:hover{box-shadow:0 14px 30px -14px rgba(40,10,0,.6)}
+.nav-pill{background:rgba(16,19,31,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.site-header.scrolled .nav-pill{background:rgba(10,13,22,.9)}
+nav a.active{background:rgba(255,178,87,.14);color:var(--orange-2)}
+
+/* One card finish everywhere */
+.card,.pillar-card,.xcard,.show-tab,.faq-list details,.hero-card,.network-art{background:var(--card);border:1px solid var(--line);box-shadow:var(--lift)}
+.card:hover,.xcard:hover,.pillar-card:hover{border-color:rgba(255,178,87,.35)}
+.pillar,.pillar.t-violet,.pillar.t-mint,.pillar.t-pink{--tone:255,150,60}
+.card{padding:30px}
+.art{background:radial-gradient(120% 90% at 50% 0,rgba(255,138,42,.09),transparent 70%),#0a0d17}
+.card-tag{background:rgba(255,178,87,.1);border-color:transparent}
+
+/* Icon tiles */
+.pillar-ico,.x-ico,.b-ico,.tab-ico,.ico{color:var(--orange-2);background:linear-gradient(160deg,rgba(255,160,70,.22),rgba(255,120,30,.07));border:1px solid rgba(255,170,80,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.pillar-ico{animation:none}
+.pillar-ico .i{width:27px;height:27px}
+.x-ico .i,.b-ico .i{width:23px;height:23px}
+.tab-ico .i{width:21px;height:21px}
+.benefit-list li:hover .b-ico{background:rgba(255,122,31,.2)}
+.show-tab.active{background:linear-gradient(90deg,rgba(255,138,42,.17),rgba(255,138,42,.04));border-color:rgba(255,178,87,.45)}
+.show-tab.active .tab-ico{background:var(--grad);color:#1a0d06;border-color:transparent}
+.hero-tags span{display:inline-flex;align-items:center;gap:8px}
+.hero-tags .i{color:var(--orange-2)}
+
+/* Stickers become small glass tiles */
+.sticker{display:grid;place-items:center;width:52px;height:52px;font-size:21px;color:var(--orange-2);border:1px solid var(--line-2);border-radius:16px;background:rgba(20,24,38,.7);backdrop-filter:blur(10px);box-shadow:var(--lift);filter:none}
+.float-chip{background:rgba(19,23,36,.86);box-shadow:var(--lift)}
+.st1,.st2{opacity:.9}
+
+/* Marquees: supporting texture, not headlines */
+.marquee{padding-block:16px;background:rgba(255,255,255,.018)}
+.marquee-track{font-size:clamp(16px,1.8vw,21px);font-weight:600}
+
+/* FAQ as separate cards */
+.faq-list{display:grid;gap:12px;align-content:start}
+.faq-list details,.faq-list details:first-child{border:1px solid var(--line);border-radius:var(--r-md);padding-inline:22px}
+.faq-list details[open]{border-color:rgba(255,178,87,.35)}
+summary{padding:20px 0;font-size:17px}
+
+/* Launch panel and footer */
+.launch-section{background:radial-gradient(90% 120% at 12% 0,rgba(255,215,150,.55),transparent 55%),linear-gradient(130deg,#ffa23a,#ff7422 55%,#ea4f1f);box-shadow:0 40px 80px -40px rgba(255,110,30,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.modern-footer{background:linear-gradient(180deg,var(--bg-2),#06070d)}
+.footer-wordmark{opacity:.6}
+
+/* Phone and narrow screens */
+.show-tabs .show-tab{box-shadow:none}
+@media(max-width:600px){
+  .card{padding:22px}
+  .sticker{width:42px;height:42px;font-size:18px;border-radius:13px}
+  .faq-list details,.faq-list details:first-child{padding-inline:16px}
+}
+/* keep floating extras clear of text and controls */
+@media(min-width:1101px){.show-grid{gap:128px;padding-right:44px}}
+@media(max-width:600px){.sticker{display:none}}
+@media(min-width:901px){.sc-b{right:-4%}}
+.stage-chip .i{display:inline-block;vertical-align:-.25em;color:var(--orange-2)}
